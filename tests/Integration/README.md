@@ -6,6 +6,19 @@ These tests run inside a real WordPress. They use a real database, real users an
 
 ## How to run them
 
+### The quick way
+
+```bash
+composer test:integration:local
+```
+
+It needs MySQL (`brew install mysql`), nothing else. The first run downloads WordPress and makes a MySQL data folder in `~/wp-tests`. Every run starts its own MySQL server on port 3399, runs the tests and stops the server.
+
+- Run one file: `composer test:integration:local -- tests/Integration/GalleryFieldTest.php`
+- Use another folder or port: set `YAML_CF_TEST_HOME` or `YAML_CF_TEST_PORT`.
+
+### By hand
+
 1. Install the tools and build the plugin's libraries:
 
    ```bash
@@ -33,7 +46,7 @@ These tests run inside a real WordPress. They use a real database, real users an
 
 - Unit tests (`composer test:unit`) need none of this.
 - GitHub runs both test sets on every push and pull request (`.github/workflows/tests.yml`).
-- Right now: **579 tests, all passing.**
+- Right now: **583 tests, all passing.**
 
 ## What the tests check
 
@@ -64,6 +77,7 @@ These tests run inside a real WordPress. They use a real database, real users an
 | `PluginBootTest.php` | The plugin starts |
 | `PostSchemaLocatorTest.php` | Which fields a post gets |
 | `PublicApiSmokeTest.php` | Theme functions like `yaml_cf_get_field()` |
+| `ReorderableListsTest.php` | Sections, file lists and picked values can be dragged or moved with buttons, and keep their order |
 | `RemovedFieldRetentionTest.php`, `RemovedFieldRetentionEverywhereTest.php` | Values of removed fields are kept, not lost |
 | `RenderBlockItemTest.php` | The "Add section" button |
 | `RestApiTest.php` | Fields in the REST API |

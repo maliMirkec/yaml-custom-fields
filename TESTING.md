@@ -7,11 +7,11 @@ How to run the tests and how to write new ones.
 ```bash
 composer install
 composer check             # syntax + coding style + unit tests
-composer test:integration  # tests in a real WordPress
+composer test:integration:local  # tests in a real WordPress, set up for you
 ```
 
 - **Unit tests:** 263 tests. No WordPress needed. Very fast.
-- **Integration tests:** 579 tests. They run in a real WordPress with a database. Setup: [tests/Integration/README.md](tests/Integration/README.md).
+- **Integration tests:** 583 tests. They run in a real WordPress with a database. Setup: [tests/Integration/README.md](tests/Integration/README.md).
 - **By hand:** [MANUAL-TESTING.md](MANUAL-TESTING.md), step by step for every feature.
 - All tests pass right now.
 
@@ -43,7 +43,10 @@ composer test:integration  # tests in a real WordPress
 # All unit tests
 composer test:unit
 
-# All integration tests (set the WP_* variables first, see tests/Integration/README.md)
+# All integration tests, with WordPress and MySQL set up for you
+composer test:integration:local
+
+# All integration tests on your own WordPress and MySQL (set the WP_* variables first, see tests/Integration/README.md)
 composer test:integration
 
 # One file
@@ -267,4 +270,4 @@ Do it before big releases and before sending the plugin to WordPress.org.
 
 **Last updated:** 2026-09-28
 **Plugin version:** 2.0.0
-**Tests:** 263 unit, 579 integration
+**Tests:** 263 unit, 583 integration
