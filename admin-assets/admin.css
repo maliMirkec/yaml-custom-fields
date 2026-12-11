@@ -521,6 +521,82 @@
   }
 }
 
+/* ---------------------------------------------------------------------------
+ * Lists reordered by dragging: sections, files and picked values
+ *
+ * The move buttons do the same without a mouse.
+ * ------------------------------------------------------------------------ */
+.yaml-cf-block-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--ycf-muted);
+  cursor: grab;
+}
+
+.yaml-cf-block-drag-handle:hover {
+  color: var(--ycf-purple-dark);
+}
+
+.yaml-cf-file-list-items.is-sortable .yaml-cf-file-list-item,
+.yaml-cf-picker-selected.is-sortable .yaml-cf-picker-chip {
+  cursor: grab;
+}
+
+.yaml-cf-file-list-items.is-sortable .yaml-cf-file-list-item button,
+.yaml-cf-picker-selected.is-sortable .yaml-cf-picker-chip button {
+  cursor: pointer;
+}
+
+.ui-sortable-helper {
+  cursor: grabbing;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* The gap a dragged item leaves behind */
+.yaml-cf-sortable-placeholder {
+  border: 2px dashed var(--ycf-line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.yaml-cf-block-item.yaml-cf-sortable-placeholder {
+  counter-increment: none;
+}
+
+.yaml-cf-file-list-item .button-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+}
+
+.yaml-cf-file-list-item .yaml-cf-icon {
+  margin: 0;
+}
+
+.yaml-cf-picker-move {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ycf-muted);
+}
+
+.yaml-cf-picker-move:hover,
+.yaml-cf-picker-move:focus-visible {
+  color: var(--ycf-purple-dark);
+}
+
+.yaml-cf-picker-move .yaml-cf-icon {
+  margin: 0;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
 /* Reset Data Button */
 .yaml-cf-reset-data {
   display: flex;

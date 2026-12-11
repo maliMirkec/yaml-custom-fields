@@ -64,6 +64,7 @@ class Icons {
     'empty' => 'editor-removeformatting',
     'move_up' => 'arrow-up-alt',
     'move_down' => 'arrow-down-alt',
+    'drag' => 'move',
     'collapse' => 'arrow-up-alt2',
     'expand' => 'arrow-down-alt2',
     // States, the same four the notices and status lines draw in admin.css

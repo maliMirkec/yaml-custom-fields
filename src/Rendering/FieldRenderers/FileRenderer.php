@@ -58,15 +58,16 @@ class FileRenderer extends BaseFieldRenderer implements BlockFieldRendererInterf
   private function printList($field_name, $value, $can_add) {
     $file_ids = is_array($value) ? $value : [];
     echo '<div class="yaml-cf-file-list" data-field-name="' . esc_attr($field_name) . '">';
-    echo '<div class="yaml-cf-file-list-items">';
+    echo '<div class="yaml-cf-file-list-items' . ($can_add ? ' is-sortable' : '') . '">';
     foreach ($file_ids as $file_id) {
-      $this->root->media()->renderFileListItem($field_name, $file_id);
+      $this->root->media()->renderFileListItem($field_name, $file_id, !$can_add);
     }
     echo '</div>';
     if ($can_add) {
       echo '<button type="button" class="button yaml-cf-add-file-list-item" data-target-name="' . esc_attr($field_name) . '">';
       \YamlCF\Helpers\Icons::render('file');
       echo esc_html__('Add files', 'yaml-custom-fields') . '</button>';
+      echo '<p class="yaml-cf-field-help">' . esc_html__('Drag the files to change their order.', 'yaml-custom-fields') . '</p>';
     }
     echo '</div>';
   }

@@ -40,7 +40,7 @@ class BlockRenderer extends BaseFieldRenderer implements BlockFieldRendererInter
     echo '<div class="yaml-cf-block-container" data-field-name="' . esc_attr($field['name']) . '">';
 
     if ($is_list) {
-      echo '<div class="yaml-cf-block-list">';
+      echo '<div class="yaml-cf-block-list' . ($readonly ? '' : ' is-sortable') . '">';
 
       foreach ((is_array($value) ? $value : []) as $index => $block_data) {
         $this->root->blockItems()->render($field, $blocks, $block_data, $index, $block_key, $state['context']);

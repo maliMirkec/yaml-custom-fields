@@ -1,7 +1,7 @@
 # Security Audit Report
 
 **Plugin:** YAML Custom Fields
-**Last checked:** 2026-09-28
+**Last checked:** 2026-11-23
 **Version:** 2.0.0 (not released yet). The problems below were found in 1.2.9 and are fixed in 2.0.0.
 **How:** We read all the code by hand: `yaml-custom-fields.php`, `src/`, `templates/`, `admin-assets/`, `uninstall.php`, and the build and GitHub files. Every fix has a test.
 
@@ -12,8 +12,8 @@
 | How bad | Found | Fixed | Still open |
 |---|---|---|---|
 | High | 3 | 3 | 0 |
-| Medium | 4 | 4 | 0 |
-| Low | 3 | 3 | 0 |
+| Medium | 5 | 5 | 0 |
+| Low | 4 | 4 | 0 |
 
 **The good parts, even before:**
 - Every form, AJAX action and download checks a security token (nonce) and the user's rights.
@@ -73,6 +73,21 @@
 - The plugin read form values in a way that removed real backslashes, and escaped some values twice.
 - Post meta is now saved with `wp_slash()`, because WordPress removes one level of backslashes when it saves.
 - This was a data bug, not a security hole. Tests cover it.
+
+---
+
+## Dependencies
+
+Checked on 2026-11-23 with `composer audit`.
+
+**D1. Slow YAML parsing in symfony/yaml (Medium, fixed)**
+- CVE-2026-123792 (GHSA-hwfg-qwvh-2wfx). Some YAML takes very long to parse. One schema could hang a request.
+- Only admins write schemas. But a bundle from someone else can hold one, and schemas are parsed when pages load.
+- Before: 6.4.45 in `composer.lock`, 6.4.48 in `build/vendor`. Now: 6.4.50 in both.
+
+**D2. Path bug in symfony/filesystem (Low, fixed)**
+- Only php-scoper uses it during the build. It is not shipped.
+- Before: 7.4.18. Now: 7.4.23.
 
 ---
 
