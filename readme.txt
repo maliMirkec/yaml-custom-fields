@@ -4,7 +4,7 @@ Tags: custom fields, fields, content, yaml, schema
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,18 @@ On [GitHub](https://github.com/maliMirkec/yaml-custom-fields/issues). Please say
 5. The Documentation page, written in plain words.
 
 == Changelog ==
+
+= 2.1.0 =
+
+**New**
+
+* **Drag to reorder.** Sections, file lists and picked values (the chips a big taxonomy or collection field shows) can be dragged into a new order. Sections move by the handle in their header. Galleries could already do this.
+* **Move buttons for files and picked values.** The keyboard way to do the same. Sections and galleries already had them.
+
+**Fixed**
+
+* A section with a rich-text editor keeps its text when it moves. Before, the editor went blank after Move up or Move down.
+* Reordering a gallery now shows that there are changes to save.
 
 = 2.0.1 =
 
@@ -331,6 +343,9 @@ On [GitHub](https://github.com/maliMirkec/yaml-custom-fields/issues). Please say
 * Copy snippet buttons for all field types with complete function signatures
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Drag sections, files and picked values into a new order. Safe to update.
 
 = 2.0.1 =
 Small style fix: space around the shared value box. Safe to update.

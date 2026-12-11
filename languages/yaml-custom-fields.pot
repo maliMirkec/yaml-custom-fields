@@ -2,20 +2,20 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: YAML Custom Fields 2.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yaml-custom-fields\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-28T11:22:57+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-11T07:13:49+00:00\n"
+"Project-Id-Version: YAML Custom Fields 2.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yaml-custom-fields\n"
 "X-Domain: yaml-custom-fields\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: yaml-custom-fields.php
+#: yaml-custom-fields.php:3
 #: src/Admin/MenuManager.php:37
 #: src/Core/HookManager.php:312
 #: templates/admin-page.php:122
@@ -36,22 +36,22 @@ msgid "YAML Custom Fields"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: yaml-custom-fields.php
+#: yaml-custom-fields.php:4
 msgid "https://github.com/maliMirkec/yaml-custom-fields"
 msgstr ""
 
 #. Description of the plugin
-#: yaml-custom-fields.php
+#: yaml-custom-fields.php:5
 msgid "Add your own fields to pages, posts and every part of your site. You choose the fields; writers fill them in."
 msgstr ""
 
 #. Author of the plugin
-#: yaml-custom-fields.php
+#: yaml-custom-fields.php:9
 msgid "Studio Cita"
 msgstr ""
 
 #. Author URI of the plugin
-#: yaml-custom-fields.php
+#: yaml-custom-fields.php:10
 msgid "https://www.cita.hr"
 msgstr ""
 
@@ -392,22 +392,22 @@ msgid "%1$s by %2$s"
 msgstr ""
 
 #: src/Core/NotificationManager.php:163
-#: admin-assets/admin.js:1555
+#: admin-assets/admin.js:1697
 msgid "Done:"
 msgstr ""
 
 #: src/Core/NotificationManager.php:164
-#: admin-assets/admin.js:1556
+#: admin-assets/admin.js:1698
 msgid "Error:"
 msgstr ""
 
 #: src/Core/NotificationManager.php:165
-#: admin-assets/admin.js:1557
+#: admin-assets/admin.js:1699
 msgid "Warning:"
 msgstr ""
 
 #: src/Core/NotificationManager.php:166
-#: admin-assets/admin.js:1558
+#: admin-assets/admin.js:1700
 msgid "Note:"
 msgstr ""
 
@@ -622,7 +622,7 @@ msgstr[1] ""
 #. translators: %d: number of posts
 #: src/ImportExport/BundleCatalog.php:406
 #: admin-assets/admin-export-import.js:337
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
@@ -654,7 +654,6 @@ msgstr ""
 msgid "Nothing was ticked, so nothing was imported."
 msgstr ""
 
-#. translators: %d: number of imported items
 #: src/ImportExport/BundleImporter.php:88
 #, php-format
 msgid "%d item imported."
@@ -750,7 +749,6 @@ msgstr ""
 msgid "Settings imported."
 msgstr ""
 
-#. translators: %s: list of import errors
 #: src/ImportExport/SettingsImporter.php:139
 #, php-format
 msgid "Settings imported, but some parts were skipped: %s"
@@ -837,32 +835,42 @@ msgstr ""
 msgid "Show or hide panel"
 msgstr ""
 
+#: src/Rendering/BlockItemRenderer.php:193
+msgid "Drag to move"
+msgstr ""
+
 #. translators: %s: block type name
-#: src/Rendering/BlockItemRenderer.php:195
+#: src/Rendering/BlockItemRenderer.php:201
 #, php-format
 msgid "Hide or show %s"
 msgstr ""
 
-#: src/Rendering/BlockItemRenderer.php:203
-#: src/Rendering/BlockItemRenderer.php:205
+#: src/Rendering/BlockItemRenderer.php:209
+#: src/Rendering/BlockItemRenderer.php:211
+#: src/Rendering/MediaListRenderer.php:123
+#: src/Rendering/MediaListRenderer.php:125
+#: admin-assets/admin.js:732
 msgid "Move up"
 msgstr ""
 
-#: src/Rendering/BlockItemRenderer.php:206
-#: src/Rendering/BlockItemRenderer.php:208
+#: src/Rendering/BlockItemRenderer.php:212
+#: src/Rendering/BlockItemRenderer.php:214
+#: src/Rendering/MediaListRenderer.php:127
+#: src/Rendering/MediaListRenderer.php:129
+#: admin-assets/admin.js:733
 msgid "Move down"
 msgstr ""
 
-#: src/Rendering/BlockItemRenderer.php:211
-#: src/Rendering/FieldRenderers/FileRenderer.php:87
+#: src/Rendering/BlockItemRenderer.php:217
+#: src/Rendering/FieldRenderers/FileRenderer.php:88
 #: src/Rendering/FieldRenderers/ImageRenderer.php:37
 #: src/Rendering/FieldRenderers/ImageRenderer.php:61
 #: src/Rendering/MediaListRenderer.php:96
-#: src/Rendering/MediaListRenderer.php:120
-#: admin-assets/admin.js:535
-#: admin-assets/admin.js:593
-#: admin-assets/admin.js:639
-#: admin-assets/admin.js:1017
+#: src/Rendering/MediaListRenderer.php:134
+#: admin-assets/admin.js:632
+#: admin-assets/admin.js:690
+#: admin-assets/admin.js:749
+#: admin-assets/admin.js:1183
 msgid "Remove"
 msgstr ""
 
@@ -891,7 +899,7 @@ msgid "The field \"%1$s\" has a type this plugin does not know: \"%2$s\". Nothin
 msgstr ""
 
 #: src/Rendering/FieldRenderers/BlockRenderer.php:34
-#: admin-assets/admin.js:795
+#: admin-assets/admin.js:948
 msgid "Collapse all"
 msgstr ""
 
@@ -945,11 +953,15 @@ msgid "The list %s is empty"
 msgstr ""
 
 #: src/Rendering/FieldRenderers/FileRenderer.php:69
-#: admin-assets/admin.js:612
+#: admin-assets/admin.js:709
 msgid "Add files"
 msgstr ""
 
-#: src/Rendering/FieldRenderers/FileRenderer.php:83
+#: src/Rendering/FieldRenderers/FileRenderer.php:70
+msgid "Drag the files to change their order."
+msgstr ""
+
+#: src/Rendering/FieldRenderers/FileRenderer.php:84
 msgid "Choose file"
 msgstr ""
 
@@ -967,7 +979,7 @@ msgid "There are no categories or tags yet."
 msgstr ""
 
 #: src/Rendering/MediaListRenderer.php:52
-#: admin-assets/admin.js:659
+#: admin-assets/admin.js:769
 msgid "Add images"
 msgstr ""
 
@@ -983,27 +995,27 @@ msgstr ""
 
 #: src/Rendering/MediaListRenderer.php:88
 #: src/Rendering/MediaListRenderer.php:90
-#: admin-assets/admin.js:712
+#: admin-assets/admin.js:822
 msgid "Move earlier"
 msgstr ""
 
 #: src/Rendering/MediaListRenderer.php:92
 #: src/Rendering/MediaListRenderer.php:94
-#: admin-assets/admin.js:713
+#: admin-assets/admin.js:823
 msgid "Move later"
 msgstr ""
 
 #: src/Rendering/MediaListRenderer.php:98
-#: admin-assets/admin.js:714
+#: admin-assets/admin.js:824
 msgid "Remove this image"
 msgstr ""
 
-#: src/Rendering/PickerRenderer.php:108
+#: src/Rendering/PickerRenderer.php:109
 msgid "Type to search…"
 msgstr ""
 
 #. translators: %d: number of available choices
-#: src/Rendering/PickerRenderer.php:115
+#: src/Rendering/PickerRenderer.php:116
 #, php-format
 msgid "%d choice, so search for the one you want."
 msgid_plural "%d choices, so search for the one you want."
@@ -1011,13 +1023,27 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the chosen value's name
-#: src/Rendering/PickerRenderer.php:147
+#: src/Rendering/PickerRenderer.php:148
+#: admin-assets/admin.js:1169
+#, js-format,php-format
+msgid "Move %s earlier"
+msgstr ""
+
+#. translators: %s: the chosen value's name
+#: src/Rendering/PickerRenderer.php:155
+#: admin-assets/admin.js:1171
+#, js-format,php-format
+msgid "Move %s later"
+msgstr ""
+
+#. translators: %s: the chosen value's name
+#: src/Rendering/PickerRenderer.php:164
 #, php-format
 msgid "Remove %s"
 msgstr ""
 
 #. translators: %s: entry ID
-#: src/Rendering/PickerRenderer.php:206
+#: src/Rendering/PickerRenderer.php:223
 #, php-format
 msgid "%s (missing)"
 msgstr ""
@@ -2326,149 +2352,153 @@ msgstr ""
 msgid "Refreshing…"
 msgstr ""
 
-#: admin-assets/admin.js:121
-#: admin-assets/admin.js:173
+#: admin-assets/admin.js:135
+#: admin-assets/admin.js:187
 msgid "Not saved. Try again."
 msgstr ""
 
 #. translators: %s: template name
-#: admin-assets/admin.js:140
+#: admin-assets/admin.js:154
 #, js-format
 msgid "Could not change custom fields for %s. Please try again."
 msgstr ""
 
 #. translators: %s: template name
-#: admin-assets/admin.js:147
+#: admin-assets/admin.js:161
 #, js-format
 msgid "Custom fields turned off for %s. Existing content is kept."
 msgstr ""
 
 #. translators: %s: template name
-#: admin-assets/admin.js:150
+#: admin-assets/admin.js:164
 #, js-format
 msgid "Custom fields turned on for %s."
 msgstr ""
 
 #. translators: %s: template name
-#: admin-assets/admin.js:153
+#: admin-assets/admin.js:167
 #, js-format
 msgid "Custom fields turned on for %s. Next, create its schema."
 msgstr ""
 
-#: admin-assets/admin.js:155
-#: admin-assets/admin.js:195
+#: admin-assets/admin.js:169
+#: admin-assets/admin.js:209
 msgid "Saved"
 msgstr ""
 
-#: admin-assets/admin.js:158
+#: admin-assets/admin.js:172
 msgid "Could not reach the server. Check the connection and try again."
 msgstr ""
 
-#: admin-assets/admin.js:173
+#: admin-assets/admin.js:187
 msgid "This setting could not be saved. Please try again."
 msgstr ""
 
-#: admin-assets/admin.js:198
+#: admin-assets/admin.js:212
 msgid "Saved. These pages now use site details."
 msgstr ""
 
-#: admin-assets/admin.js:199
+#: admin-assets/admin.js:213
 msgid "Saved. These pages no longer use site details."
 msgstr ""
 
-#: admin-assets/admin.js:259
+#: admin-assets/admin.js:273
 msgid "Choose a section type first."
 msgstr ""
 
-#: admin-assets/admin.js:266
+#: admin-assets/admin.js:280
 msgid "Reload the page and try again."
 msgstr ""
 
-#: admin-assets/admin.js:266
+#: admin-assets/admin.js:280
 msgid "The schema for this screen could not be found. Reload the page and try again."
 msgstr ""
 
-#: admin-assets/admin.js:291
-#: admin-assets/admin.js:320
+#: admin-assets/admin.js:305
+#: admin-assets/admin.js:334
 msgid "Not added. Try again."
 msgstr ""
 
-#: admin-assets/admin.js:294
+#: admin-assets/admin.js:308
 msgid "The section could not be added."
 msgstr ""
 
 #. translators: %s: section type name
-#: admin-assets/admin.js:308
+#: admin-assets/admin.js:322
 #, js-format
 msgid "%s section added."
 msgstr ""
 
-#: admin-assets/admin.js:320
+#: admin-assets/admin.js:334
 msgid "The section could not be added. Try again."
 msgstr ""
 
-#: admin-assets/admin.js:375
+#: admin-assets/admin.js:389
 msgid "Section removed. Save to keep the change."
 msgstr ""
 
-#: admin-assets/admin.js:471
+#: admin-assets/admin.js:495
+msgid "Moved. Save to keep the change."
+msgstr ""
+
+#: admin-assets/admin.js:568
 msgid "Choose an image"
 msgstr ""
 
-#: admin-assets/admin.js:473
+#: admin-assets/admin.js:570
 msgid "Use this image"
 msgstr ""
 
-#: admin-assets/admin.js:552
+#: admin-assets/admin.js:649
 msgid "Choose a file"
 msgstr ""
 
-#: admin-assets/admin.js:554
+#: admin-assets/admin.js:651
 msgid "Use this file"
 msgstr ""
 
-#: admin-assets/admin.js:610
+#: admin-assets/admin.js:707
 msgid "Choose files"
 msgstr ""
 
-#: admin-assets/admin.js:657
+#: admin-assets/admin.js:767
 msgid "Choose images"
 msgstr ""
 
-#: admin-assets/admin.js:795
+#: admin-assets/admin.js:948
 msgid "Expand all"
 msgstr ""
 
-#: admin-assets/admin.js:866
+#: admin-assets/admin.js:1019
 msgid "The search could not be finished. Try again."
 msgstr ""
 
-#: admin-assets/admin.js:884
-#: admin-assets/admin.js:889
+#: admin-assets/admin.js:1037
+#: admin-assets/admin.js:1042
 msgid "Nothing matched."
 msgstr ""
 
-#: admin-assets/admin.js:914
+#: admin-assets/admin.js:1067
 msgid "More matches exist. Keep typing to narrow them down."
 msgstr ""
 
-#: admin-assets/admin.js:927
+#: admin-assets/admin.js:1080
 #, js-format
 msgid "%d results shown. Keep typing to narrow them down."
 msgstr ""
 
-#: admin-assets/admin.js:929
+#: admin-assets/admin.js:1082
 #, js-format
 msgid "%d result."
 msgid_plural "%d results."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin-assets/admin.js:1119
+#: admin-assets/admin.js:1261
 msgid "Removed. Save to keep the change."
 msgstr ""
 
-#: admin-assets/admin.js:1130
+#: admin-assets/admin.js:1272
 msgid ""
 "This empties every field on this page. Shared fields and site details stay as they are.\n"
 "\n"
@@ -2477,38 +2507,38 @@ msgid ""
 "Continue?"
 msgstr ""
 
-#: admin-assets/admin.js:1238
+#: admin-assets/admin.js:1380
 msgid "All fields on this page are now empty. Save to keep this change."
 msgstr ""
 
-#: admin-assets/admin.js:1391
+#: admin-assets/admin.js:1533
 msgid "Changes not saved yet. Save to keep them."
 msgstr ""
 
-#: admin-assets/admin.js:1588
+#: admin-assets/admin.js:1730
 msgid "Dismiss this notice."
 msgstr ""
 
-#: admin-assets/admin.js:1799
+#: admin-assets/admin.js:1941
 msgid "Not copied"
 msgstr ""
 
-#: admin-assets/admin.js:1800
+#: admin-assets/admin.js:1942
 msgid "Could not copy. Select the code and copy it by hand."
 msgstr ""
 
-#: admin-assets/admin.js:1814
+#: admin-assets/admin.js:1956
 msgid "Copied"
 msgstr ""
 
-#: admin-assets/admin.js:1815
+#: admin-assets/admin.js:1957
 msgid "Code copied. Paste it into the theme file."
 msgstr ""
 
-#: admin-assets/admin.js:1830
+#: admin-assets/admin.js:1972
 msgid "This fills in this page's fields from the file. Fields the file does not mention keep their content. The page then reloads, so changes you have not saved yet are lost. Continue?"
 msgstr ""
 
-#: admin-assets/admin.js:1855
+#: admin-assets/admin.js:1997
 msgid "The import did not work. Please try again."
 msgstr ""

@@ -106,15 +106,29 @@ class MediaListRenderer {
   /**
    * Print one file inside a file list field
    *
+   * The order in the markup is the order that is saved. Rows are reordered by
+   * dragging, or with the two buttons for anyone not using a mouse.
+   *
    * @param string $field_name Field name
    * @param int|string $file_id Attachment ID
+   * @param bool $readonly Whether the field is display-only
    * @return void
    */
-  public function renderFileListItem($field_name, $file_id) {
+  public function renderFileListItem($field_name, $file_id, $readonly = false) {
     echo '<div class="yaml-cf-file-list-item">';
     echo '<input type="hidden" name="yaml_cf[' . esc_attr($field_name) . '][]" value="' . esc_attr($file_id) . '" />';
     $file_path = $file_id ? get_attached_file($file_id) : false;
     echo '<div class="yaml-cf-file-name">' . ($file_path ? esc_html(basename($file_path)) : '') . '</div>';
+    if (!$readonly) {
+      echo '<button type="button" class="button button-small yaml-cf-move-file-up" title="' . esc_attr__('Move up', 'yaml-custom-fields') . '">';
+      \YamlCF\Helpers\Icons::render('move_up');
+      echo '<span class="screen-reader-text">' . esc_html__('Move up', 'yaml-custom-fields') . '</span>';
+      echo '</button>';
+      echo '<button type="button" class="button button-small yaml-cf-move-file-down" title="' . esc_attr__('Move down', 'yaml-custom-fields') . '">';
+      \YamlCF\Helpers\Icons::render('move_down');
+      echo '<span class="screen-reader-text">' . esc_html__('Move down', 'yaml-custom-fields') . '</span>';
+      echo '</button>';
+    }
     echo '<button type="button" class="button button-small yaml-cf-remove-file-list-item">';
     \YamlCF\Helpers\Icons::render('remove');
     echo esc_html__('Remove', 'yaml-custom-fields') . '</button>';

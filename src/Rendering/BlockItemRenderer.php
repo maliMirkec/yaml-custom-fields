@@ -188,6 +188,12 @@ class BlockItemRenderer {
     }
     echo '>';
     echo '<div class="yaml-cf-block-header">';
+    // Only for the mouse: the move buttons below do the same from the keyboard
+    if (!$readonly) {
+      echo '<span class="yaml-cf-block-drag-handle" title="' . esc_attr__('Drag to move', 'yaml-custom-fields') . '" aria-hidden="true">';
+      \YamlCF\Helpers\Icons::render('drag');
+      echo '</span>';
+    }
     echo '<button type="button" class="yaml-cf-block-toggle" aria-expanded="true" aria-controls="' . esc_attr($fields_id) . '">';
     echo '<span class="yaml-cf-block-caret" aria-hidden="true"></span>';
     echo '<span class="screen-reader-text">';

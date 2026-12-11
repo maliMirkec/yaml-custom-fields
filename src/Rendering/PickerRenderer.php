@@ -88,7 +88,8 @@ class PickerRenderer {
       echo '<input type="hidden" class="yaml-cf-picker-placeholder" name="yaml_cf[' . esc_attr($field_name) . '][]" value="" />';
     }
 
-    echo '<ul class="yaml-cf-picker-selected">';
+    // More than one value: the order is saved, so it can be changed
+    echo '<ul class="yaml-cf-picker-selected' . ($multiple && !$readonly ? ' is-sortable' : '') . '">';
     foreach ($selected as $value => $label) {
       $this->renderChip($field_name, $value, $label, $multiple, $readonly);
     }
@@ -139,6 +140,22 @@ class PickerRenderer {
       echo '<input type="hidden" class="yaml-cf-picker-value" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" />';
     }
     echo '<span class="yaml-cf-picker-chip-label">' . esc_html($label) . '</span>';
+    if (!$readonly && $multiple) {
+      echo '<button type="button" class="yaml-cf-picker-move yaml-cf-move-chip-earlier">';
+      \YamlCF\Helpers\Icons::render('back');
+      echo '<span class="screen-reader-text">';
+      /* translators: %s: the chosen value's name */
+      echo esc_html(sprintf(__('Move %s earlier', 'yaml-custom-fields'), $label));
+      echo '</span>';
+      echo '</button>';
+      echo '<button type="button" class="yaml-cf-picker-move yaml-cf-move-chip-later">';
+      \YamlCF\Helpers\Icons::render('next');
+      echo '<span class="screen-reader-text">';
+      /* translators: %s: the chosen value's name */
+      echo esc_html(sprintf(__('Move %s later', 'yaml-custom-fields'), $label));
+      echo '</span>';
+      echo '</button>';
+    }
     if (!$readonly) {
       echo '<button type="button" class="yaml-cf-picker-remove">';
       \YamlCF\Helpers\Icons::render('remove');

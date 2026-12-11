@@ -19,7 +19,7 @@
       this.initMediaUploader();
       this.initMetaBoxChangeTracking();
       this.initFieldGlobalLocal();
-      this.initGallerySorting();
+      this.initSortableLists();
     },
 
     bindEvents: function () {
@@ -38,8 +38,6 @@
       // Block Controls
       $(document).off('click' + ns, '.yaml-cf-add-block').on('click' + ns, '.yaml-cf-add-block', this.addBlock);
       $(document).off('click' + ns, '.yaml-cf-remove-block').on('click' + ns, '.yaml-cf-remove-block', this.removeBlock);
-      $(document).off('click' + ns, '.yaml-cf-move-up').on('click' + ns, '.yaml-cf-move-up', this.moveBlockUp);
-      $(document).off('click' + ns, '.yaml-cf-move-down').on('click' + ns, '.yaml-cf-move-down', this.moveBlockDown);
 
       // Clear Media
       $(document).off('click' + ns, '.yaml-cf-clear-media').on('click' + ns, '.yaml-cf-clear-media', this.clearMedia);
@@ -69,8 +67,24 @@
 
       // Gallery Controls (image field with list: true)
       $(document).off('click' + ns, '.yaml-cf-remove-image-list-item').on('click' + ns, '.yaml-cf-remove-image-list-item', this.removeImageListItem);
-      $(document).off('click' + ns, '.yaml-cf-move-image-earlier').on('click' + ns, '.yaml-cf-move-image-earlier', this.moveImageEarlier);
-      $(document).off('click' + ns, '.yaml-cf-move-image-later').on('click' + ns, '.yaml-cf-move-image-later', this.moveImageLater);
+
+      // Move buttons: the keyboard way to do what dragging does
+      [
+        ['.yaml-cf-move-up', '.yaml-cf-block-item', -1],
+        ['.yaml-cf-move-down', '.yaml-cf-block-item', 1],
+        ['.yaml-cf-move-image-earlier', '.yaml-cf-image-list-item', -1],
+        ['.yaml-cf-move-image-later', '.yaml-cf-image-list-item', 1],
+        ['.yaml-cf-move-file-up', '.yaml-cf-file-list-item', -1],
+        ['.yaml-cf-move-file-down', '.yaml-cf-file-list-item', 1],
+        ['.yaml-cf-move-chip-earlier', '.yaml-cf-picker-chip', -1],
+        ['.yaml-cf-move-chip-later', '.yaml-cf-picker-chip', 1],
+      ].forEach(function (spec) {
+        $(document).off('click' + ns, spec[0]).on('click' + ns, spec[0], function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          YamlCF.moveItem($(this), spec[1], spec[2]);
+        });
+      });
 
       // Reset All Data
       $(document).off('click' + ns, '.yaml-cf-reset-data').on('click' + ns, '.yaml-cf-reset-data', this.resetAllData);
@@ -346,7 +360,7 @@
         });
       }
 
-      YamlCF.initGallerySorting();
+      YamlCF.initSortableLists();
     },
 
 
@@ -431,30 +445,113 @@
       });
     },
 
-    moveBlockUp: function (e) {
-      e.preventDefault();
-      e.stopPropagation();
+    /**
+     * Move a list item one place earlier or later
+     *
+     * Sections, gallery images, files and picked values all save in the
+     * order of their inputs on the page, so moving the item is the change.
+     *
+     * @param {jQuery} $button The move button that was pressed
+     * @param {string} itemSelector What one item of the list is
+     * @param {number} direction -1 for earlier, 1 for later
+     */
+    moveItem: function ($button, itemSelector, direction) {
+      const $item = $button.closest(itemSelector);
+      const $target = direction < 0 ? $item.prev(itemSelector) : $item.next(itemSelector);
 
-      const $block = $(this).closest('.yaml-cf-block-item');
-      const $prev = $block.prev('.yaml-cf-block-item');
-
-      if ($prev.length) {
-        $block.insertBefore($prev);
-        YamlCF.reindexBlocks();
+      if (!$target.length) {
+        return;
       }
+
+      const isBlock = $item.is('.yaml-cf-block-item');
+      if (isBlock) {
+        YamlCF.detachEditors($item);
+      }
+
+      if (direction < 0) {
+        $item.insertBefore($target);
+      } else {
+        $item.insertAfter($target);
+      }
+
+      if (isBlock) {
+        YamlCF.reattachEditors($item);
+      }
+
+      $button.trigger('focus');
+      YamlCF.listReordered($item);
     },
 
-    moveBlockDown: function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const $block = $(this).closest('.yaml-cf-block-item');
-      const $next = $block.next('.yaml-cf-block-item');
-
-      if ($next.length) {
-        $block.insertAfter($next);
+    /**
+     * Everything that follows a change of order, by button or by dragging
+     *
+     * @param {jQuery} $item The item that moved
+     */
+    listReordered: function ($item) {
+      if ($item.is('.yaml-cf-block-item')) {
         YamlCF.reindexBlocks();
       }
+      $(document).trigger('yamlcf:changed');
+      YamlCF.announce(__('Moved. Save to keep the change.', 'yaml-custom-fields'), '');
+    },
+
+    /**
+     * Take the rich-text editors out of a section before it moves
+     *
+     * A TinyMCE editor is an iframe, and an iframe moved in the page reloads
+     * empty. The text is saved to its textarea, and reattachEditors() starts
+     * the editor again once the section is in its new place.
+     *
+     * @param {jQuery} $item The section about to move
+     */
+    detachEditors: function ($item) {
+      if (!window.tinymce) {
+        return;
+      }
+
+      const editors = [];
+      $item.find('textarea.wp-editor-area').each(function () {
+        const id = this.id;
+        const editor = id && window.tinymce.get(id);
+        if (!editor) {
+          return;
+        }
+
+        // Settings printed with the page, else the ones the editor started with
+        const preInit = window.tinyMCEPreInit && window.tinyMCEPreInit.mceInit && window.tinyMCEPreInit.mceInit[id];
+        const settings = $.extend({}, preInit || editor.settings, { selector: '#' + id });
+        delete settings.target;
+
+        editors.push({ id: id, settings: settings, hidden: editor.isHidden() });
+        editor.save();
+        window.tinymce.execCommand('mceRemoveEditor', false, id);
+      });
+
+      $item.data('ycfEditors', editors);
+    },
+
+    /**
+     * Start the editors detachEditors() took out, in the section's new place
+     *
+     * @param {jQuery} $item The section that moved
+     */
+    reattachEditors: function ($item) {
+      const editors = $item.data('ycfEditors') || [];
+      $item.removeData('ycfEditors');
+
+      editors.forEach(function (entry) {
+        const original = entry.settings.init_instance_callback;
+        entry.settings.init_instance_callback = function (editor) {
+          if (typeof original === 'function') {
+            original(editor);
+          }
+          // An editor left on its Text tab stays there
+          if (entry.hidden) {
+            editor.hide();
+          }
+        };
+        window.tinymce.init(entry.settings);
+      });
     },
 
     initMediaUploader: function () {
@@ -631,6 +728,19 @@
               class: 'yaml-cf-file-name',
               text: attachment.filename,
             }).appendTo($item);
+            [
+              ['yaml-cf-move-file-up', 'move_up', __('Move up', 'yaml-custom-fields')],
+              ['yaml-cf-move-file-down', 'move_down', __('Move down', 'yaml-custom-fields')],
+            ].forEach(function (spec) {
+              $('<button>', {
+                type: 'button',
+                class: 'button button-small ' + spec[0],
+                title: spec[2],
+              })
+                .append(YamlCF.icon(spec[1]))
+                .append($('<span>', { class: 'screen-reader-text', text: spec[2] }))
+                .appendTo($item);
+            });
             $('<button>', {
               type: 'button',
               class: 'button button-small yaml-cf-remove-file-list-item',
@@ -673,7 +783,7 @@
             $list.append(YamlCF.buildImageListItem(targetName, attachment));
           });
 
-          YamlCF.initGallerySorting();
+          YamlCF.initSortableLists();
         });
 
         mediaUploader.open();
@@ -730,28 +840,71 @@
     },
 
     /**
-     * Let galleries be reordered by dragging
+     * Let lists be reordered by dragging
      *
-     * The order of the hidden inputs is the order that is saved, so moving a
-     * tile is all it takes. Safe to call again after adding images.
+     * Galleries, sections, file lists and picked values. The order of the
+     * inputs is the order that is saved, so moving an item is all it takes.
+     * Items added later are picked up on their own; call this again only for
+     * lists that are new on the page (a section just added).
      */
-    initGallerySorting: function () {
+    initSortableLists: function () {
       if (!$.fn.sortable) {
         return;
       }
 
-      $('.yaml-cf-image-list-items.is-sortable').each(function () {
-        const $list = $(this);
-        if ($list.data('ycf-sortable')) {
-          return;
-        }
-        $list.sortable({
-          items: '> .yaml-cf-image-list-item',
-          placeholder: 'yaml-cf-image-list-placeholder-tile',
-          forcePlaceholderSize: true,
-          tolerance: 'pointer',
+      const lists = [
+        {
+          list: '.yaml-cf-image-list-items.is-sortable',
+          options: {
+            items: '> .yaml-cf-image-list-item',
+            placeholder: 'yaml-cf-image-list-placeholder-tile',
+          },
+        },
+        {
+          list: '.yaml-cf-block-list.is-sortable',
+          options: {
+            items: '> .yaml-cf-block-item',
+            handle: '.yaml-cf-block-drag-handle',
+            axis: 'y',
+            start: function (e, ui) {
+              YamlCF.detachEditors(ui.item);
+            },
+            stop: function (e, ui) {
+              YamlCF.reattachEditors(ui.item);
+            },
+          },
+        },
+        {
+          list: '.yaml-cf-file-list-items.is-sortable',
+          options: {
+            items: '> .yaml-cf-file-list-item',
+            axis: 'y',
+          },
+        },
+        {
+          list: '.yaml-cf-picker-selected.is-sortable',
+          options: {
+            items: '> .yaml-cf-picker-chip',
+          },
+        },
+      ];
+
+      lists.forEach(function (spec) {
+        $(spec.list).each(function () {
+          const $list = $(this);
+          if ($list.data('ycf-sortable')) {
+            return;
+          }
+          $list.sortable($.extend({
+            placeholder: 'yaml-cf-sortable-placeholder',
+            forcePlaceholderSize: true,
+            tolerance: 'pointer',
+            update: function (e, ui) {
+              YamlCF.listReordered(ui.item);
+            },
+          }, spec.options));
+          $list.data('ycf-sortable', true);
         });
-        $list.data('ycf-sortable', true);
       });
     },
 
@@ -1010,6 +1163,19 @@
         value: id,
       }).appendTo($chip);
       $('<span>', { class: 'yaml-cf-picker-chip-label', text: label }).appendTo($chip);
+      if (multiple) {
+        [
+          /* translators: %s: the chosen value's name */
+          ['yaml-cf-move-chip-earlier', 'back', __('Move %s earlier', 'yaml-custom-fields')],
+          /* translators: %s: the chosen value's name */
+          ['yaml-cf-move-chip-later', 'next', __('Move %s later', 'yaml-custom-fields')],
+        ].forEach(function (spec) {
+          $('<button>', { type: 'button', class: 'yaml-cf-picker-move ' + spec[0] })
+            .append(YamlCF.icon(spec[1]))
+            .append($('<span>', { class: 'screen-reader-text', text: sprintf(spec[2], label) }))
+            .appendTo($chip);
+        });
+      }
       // The label is text from a term or a collection item, so it goes in as
       // text: built as markup, "R&D <team>" came out mangled or as tags.
       $('<button>', { type: 'button', class: 'yaml-cf-picker-remove' })
@@ -1058,30 +1224,6 @@
       e.stopPropagation();
 
       $(this).closest('.yaml-cf-image-list-item').remove();
-    },
-
-    moveImageEarlier: function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const $item = $(this).closest('.yaml-cf-image-list-item');
-      const $previous = $item.prev('.yaml-cf-image-list-item');
-      if ($previous.length) {
-        $item.insertBefore($previous);
-        $item.find('.yaml-cf-move-image-earlier').trigger('focus');
-      }
-    },
-
-    moveImageLater: function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const $item = $(this).closest('.yaml-cf-image-list-item');
-      const $next = $item.next('.yaml-cf-image-list-item');
-      if ($next.length) {
-        $item.insertAfter($next);
-        $item.find('.yaml-cf-move-image-later').trigger('focus');
-      }
     },
 
     clearMedia: function (e) {
